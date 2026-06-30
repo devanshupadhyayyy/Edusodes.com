@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Syne:wght@700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter", sans-serif;
+  --font-syne: "Syne", sans-serif;
+}
+
+/* Base body background with the Frosted Glass dark base #0A0B14 */
+body {
+  background-color: #0A0B14;
+  color: #fafafa;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Frosted Glassmorphism Helpers */
+.glass-panel {
+  backdrop-filter: blur(24px);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-light {
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-heavy {
+  backdrop-filter: blur(32px);
+  background-color: rgba(10, 11, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom glow borders on cards using Frosted theme colors */
+.glow-card-purple:hover {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.glow-card-emerald:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.glow-card-orange:hover {
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.2);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+/* Retro CRT/TV Scanline overlay */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 2px, 3px 100%;
+}
+
+/* Custom global scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 11, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* --- Light Paper Theme variables & overrides --- */
+.light-paper {
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F0EDE6;
+  --bg-heavy: rgba(240, 238, 233, 0.95);
+  --bg-panel: rgba(255, 255, 255, 0.85);
+  --border-panel: rgba(0, 0, 0, 0.08);
+  --text-primary: #1C1B19;
+  --text-secondary: #4E4B46;
+  --text-muted: #858076;
+}
+
+/* Base Body transitions */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light Paper Overrides */
+.light-paper body {
+  background-color: #FAF8F5 !important;
+  color: #1C1B19 !important;
+}
+
+/* Ambient glows under light mode */
+.light-paper .bg-purple-900\/25 {
+  background-color: rgba(168, 85, 247, 0.06) !important;
+}
+.light-paper .bg-emerald-900\/15 {
+  background-color: rgba(16, 185, 129, 0.05) !important;
+}
+.light-paper .bg-orange-900\/10 {
+  background-color: rgba(249, 115, 22, 0.04) !important;
+}
+
+/* Glass Panels */
+.light-paper .glass-panel {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px -5px rgba(28, 27, 25, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+.light-paper .glass-panel-heavy {
+  background-color: rgba(245, 243, 238, 0.96) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 10px 40px -10px rgba(28, 27, 25, 0.08) !important;
+}
+
+/* Headings and generic texts */
+.light-paper h1,
+.light-paper h2,
+.light-paper h3,
+.light-paper h4,
+.light-paper h5,
+.light-paper h6 {
+  color: #1C1B19 !important;
+}
+
+/* Core text colors mapping */
+.light-paper .text-white,
+.light-paper .text-neutral-100,
+.light-paper .text-zinc-100 {
+  color: #1C1B19 !important;
+}
+
+.light-paper .text-zinc-300,
+.light-paper .text-gray-300,
+.light-paper .text-zinc-200 {
+  color: #3C3832 !important;
+}
+
+.light-paper .text-zinc-400,
+.light-paper .text-gray-400 {
+  color: #4E4B46 !important;
+}
+
+.light-paper .text-zinc-500,
+.light-paper .text-gray-500 {
+  color: #858076 !important;
+}
+
+/* Maintain light/white text on filled items */
+.light-paper .bg-purple-600 .text-white,
+.light-paper .bg-purple-600 *,
+.light-paper .bg-purple-500 *,
+.light-paper .bg-emerald-600 *,
+.light-paper .bg-amber-600 *,
+.light-paper .bg-gradient-to-r *,
+.light-paper .bg-gradient-to-br * {
+  color: #ffffff !important;
+}
+
+.light-paper .bg-purple-600,
+.light-paper .bg-purple-500,
+.light-paper .bg-emerald-600,
+.light-paper .bg-amber-600,
+.light-paper .bg-gradient-to-r,
+.light-paper .bg-gradient-to-br {
+  color: #ffffff !important;
+}
+
+/* Background panel colors mapping */
+.light-paper .bg-\[\#0A0B14\] {
+  background-color: #FAF8F5 !important;
+}
+
+.light-paper .bg-\[\#0A0B14\]\/80 {
+  background-color: rgba(240, 238, 233, 0.8) !important;
+}
+
+.light-paper .bg-\[\#0A0B14\]\/90 {
+  background-color: rgba(240, 238, 233, 0.9) !important;
+}
+
+.light-paper .bg-neutral-900,
+.light-paper .bg-neutral-950 {
+  background-color: #F0EDE6 !important;
+}
+
+.light-paper .bg-neutral-950\/20,
+.light-paper .bg-neutral-900\/20,
+.light-paper .bg-neutral-900\/40,
+.light-paper .bg-white\/2,
+.light-paper .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.light-paper .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Borders */
+.light-paper .border-white\/10,
+.light-paper .border-white\/5,
+.light-paper .border-white\/15,
+.light-paper .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Hover and specific backgrounds */
+.light-paper .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+.light-paper .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Scrollbars */
+.light-paper ::-webkit-scrollbar-track {
+  background: rgba(240, 238, 233, 0.5) !important;
+}
+.light-paper ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+.light-paper ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Specific items with special light mode visuals */
+.light-paper .text-purple-400 {
+  color: #8b5cf6 !important; /* Richer purple for contrast */
+}
+
+.light-paper .text-emerald-400 {
+  color: #059669 !important; /* Richer emerald for contrast */
+}
+
+.light-paper .text-orange-400 {
+  color: #ea580c !important; /* Richer orange for contrast */
+}
+
+/* Double check mapping pointers and layers */
+.light-paper .text-zinc-300 {
+  color: #1a1a1a !important;
+}
+
+/* Doubt box input override */
+.light-paper .bg-neutral-900 input,
+.light-paper input {
+  background-color: #FAF8F5 !important;
+  color: #1C1B19 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+.light-paper input::placeholder {
+  color: #9F998E !important;
+}
+
+.light-paper .bg-neutral-950\/80 {
+  background-color: #FAF8F5 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* In light mode, scanlines should be very subtle or invisible */
+.light-paper .scanlines {
+  opacity: 0.1;
+}
+
+
+/* --- Premium 3D Card Flip utilities --- */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+

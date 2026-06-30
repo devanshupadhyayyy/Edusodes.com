@@ -1,0 +1,8 @@
+{
+  "name": "Edusodes",
+  "description": "Edusodes is a premium Netflix-styled learning platform for Class 10-12 Social Science (SST) students, featuring cinematic lectures, vertical scroll timelines, interactive bauxite/iron ore map pins, a gamified quiz arena, and a floating AI chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
